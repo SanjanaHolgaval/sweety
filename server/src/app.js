@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import authRoutes from './routes/authRoutes.js';
 
 const app = express();
 
@@ -10,7 +11,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', app: 'Sweety API' });
 });
 
-// Routes will be added in later stages
+app.use('/api/auth', authRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });
