@@ -8,7 +8,12 @@
     "start": "node src/server.js",
     "db:init": "node src/db/init.js",
     "seed": "node seed.js",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {},
+    "setupFiles": ["<rootDir>/tests/setupEnv.js"]
   },
   "keywords": [],
   "author": "",
