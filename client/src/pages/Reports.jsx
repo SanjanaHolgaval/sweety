@@ -3,6 +3,7 @@ import api from '../api/client';
 import Navbar from '../components/Navbar';
 import ReportCard from '../components/ReportCard';
 import { todayLocal } from '../utils/helpers';
+import MonthChart from '../components/MonthChart';
 
 const REPORTS = [
   { key: 'daily', title: 'Daily report', path: '/reports/daily' },
@@ -68,6 +69,7 @@ export default function Reports() {
             <ReportCard key={r.key} title={r.title} report={data[r.key]}
               loading={loading} error={errors[r.key]} />
           ))}
+                    <MonthChart date={date} />
         </div>
       </main>
     </>

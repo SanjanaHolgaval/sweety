@@ -60,6 +60,22 @@ function makeReportHandler(type, includeReadings = false) {
   };
 }
 
+// Readings from the 1st of the month up to the selected date, for the line chart
+export async function monthSeries(req, res) {
+  const date = readDate(req, res);
+  if (!date) return;
+
+  const { from, to } = getReportRanges(date).monthToDate;
+  const { rows } = await pool.query(
+    `SELECT to_char(reading_date, 'YYYY-MM-DD') AS date, slot, value
+     FROM readings
+     WHERE user_id = $1 AND reading_date BETWEEN $2 AND $3
+     ORDER BY reading_date`,
+    [req.user.id, from, to]
+  );
+  res.json({ from, to, readings: rows });
+}
+
 export const dailyReport = makeReportHandler('daily', true);
 export const monthToDateReport = makeReportHandler('monthToDate');
 export const monthlyReport = makeReportHandler('monthly');
