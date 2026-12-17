@@ -17,3 +17,26 @@ export function isValidDateString(value) {
     date.getUTCDate() === d
   );
 }
+
+const pad = (n) => String(n).padStart(2, '0');
+
+// Returns the three date ranges for a selected date (YYYY-MM-DD)
+export function getReportRanges(date) {
+  const [y, m] = date.split('-').map(Number);
+
+  const monthStart = `${y}-${pad(m)}-01`;
+
+  const prevYear = m === 1 ? y - 1 : y;
+  const prevMonth = m === 1 ? 12 : m - 1;
+  // Day 0 of a month is the last day of the month before it
+  const prevLastDay = new Date(Date.UTC(y, m - 1, 0)).getUTCDate();
+
+  return {
+    daily: { from: date, to: date },
+    monthToDate: { from: monthStart, to: date },
+    monthly: {
+      from: `${prevYear}-${pad(prevMonth)}-01`,
+      to: `${prevYear}-${pad(prevMonth)}-${pad(prevLastDay)}`,
+    },
+  };
+}
