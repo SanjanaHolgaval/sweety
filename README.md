@@ -187,17 +187,31 @@ Checked in this order, so the most relevant message appears first:
 The database also enforces these with a `CHECK` on the value and a `UNIQUE (user_id, reading_date, slot)` constraint, as a second safety net behind the API.
 
 ## Screenshots and demo
+## Screenshots
 
-TODO: add your screenshots here, for example:
-
-```
 ![Login](docs/login.png)
+![Create account](docs/create-acc.png)
 ![Readings](docs/readings.png)
-![Validation errors](docs/validation.png)
 ![Reports](docs/reports.png)
-```
+![Monthly report](docs/month-report.png)
+![Monthly chart](docs/chart.png)
 
-TODO: add the link to the 2–3 minute screen recording.
+### Empty states
+
+![No readings](docs/empty.png)
+![No report data](docs/empty-report.png)
+
+### Validation errors
+
+![Value required](docs/validation-required.png)
+![Value out of range](docs/validation-range.png)
+![Duplicate slot](docs/validation-slot.png)
+![Sign-up errors](docs/validation-newuser.png)
+![Date picker blocks future dates](docs/date-validation.png)
+
+## Demo video
+
+Video link coming soon.
 
 ## Notes
 
