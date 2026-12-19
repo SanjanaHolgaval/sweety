@@ -211,7 +211,7 @@ The database also enforces these with a `CHECK` on the value and a `UNIQUE (user
 
 ## Demo video
 
-Video link coming soon.
+[Watch the demo video](https://drive.google.com/file/d/1XDp8vVkoM0Tqwox_fdW6Eres0vp7_w2d/view?usp=sharing)
 
 ## Notes
 
